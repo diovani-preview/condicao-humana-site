@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Condição Humana — Literatura, Filosofia e os grandes dilemas da existência." />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Condição Humana | Literatura e Filosofia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" type="text/css" />
+  <script src="./dados.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <span id="readingProgressBar"></span>
+  </div>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Condição Humana — página inicial">
+        <span class="brand-symbol" aria-hidden="true">◈</span>
+        <span>
+          <strong>CONDIÇÃO HUMANA</strong>
+          <small>Literatura e Filosofia</small>
+        </span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#capitulos">Capítulos</a>
+        <a href="#autores">Autores</a>
+        <a href="#linha-do-tempo">Linha do tempo</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#questoes">Questões</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">PAINEL LITERÁRIO-FILOSÓFICO</p>
+        <h1 id="heroTitle">CONDIÇÃO<br /><span>HUMANA</span></h1>
+        <p class="hero-subtitle">Literatura, Filosofia e os grandes dilemas da existência</p>
+        <p class="hero-intro">
+          Entre palavras, escolhas, memórias e conflitos, a literatura revela aquilo que significa ser humano.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#capitulos">Explorar os capítulos</a>
+          <a class="button button-ghost" href="#autores">Conhecer os autores</a>
+        </div>
+
+        <div class="hero-words" aria-label="Temas principais">
+          <span>Identidade</span>
+          <span>Existência</span>
+          <span>Liberdade</span>
+          <span>Poder</span>
+          <span>Memória</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#apresentacao" aria-label="Continuar para a apresentação">
+        <span>Explorar</span>
+        <b aria-hidden="true">↓</b>
+      </a>
+    </section>
+
+    <section class="section intro-section" id="apresentacao">
+      <div class="container split-layout reveal">
+        <div>
+          <p class="section-kicker">UM PERCURSO DE LEITURA</p>
+          <h2>Grandes obras, grandes perguntas</h2>
+        </div>
+        <div class="prose-column">
+          <p>
+            A literatura apresenta personagens diante de escolhas, perdas, conflitos, injustiças, dúvidas e transformações.
+            A filosofia investiga os problemas presentes nessas experiências.
+          </p>
+          <p>
+            Este painel organiza autores de diferentes épocas em cinco capítulos temáticos, cada um orientado por uma questão filosófica central.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chapters-section" id="capitulos" aria-labelledby="chaptersTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">CINCO PERCURSOS</p>
+          <h2 id="chaptersTitle">Questões que atravessam o tempo</h2>
+          <p>Cada capítulo reúne autores, obras, conceitos filosóficos, questões para debate e materiais complementares.</p>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </div>
+    </section>
+
+    <section class="section authors-section" id="autores" aria-labelledby="authorsTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">AUTORES E PERCURSOS</p>
+          <h2 id="authorsTitle">Vozes que interpretam a condição humana</h2>
+          <p>Pesquise por nome, obra, tema ou período histórico.</p>
+        </div>
+
+        <div class="filter-panel reveal" aria-label="Filtros de autores">
+          <label class="search-field">
+            <span class="sr-only">Pesquisar autores</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="authorSearch" type="search" placeholder="Pesquisar autor, obra ou tema..." autocomplete="off" />
+          </label>
+
+          <div class="filter-row">
+            <label>
+              <span>Capítulo</span>
+              <select id="chapterFilter">
+                <option value="todos">Todos os capítulos</option>
+              </select>
+            </label>
+            <label>
+              <span>Período</span>
+              <select id="periodFilter">
+                <option value="todos">Todos os períodos</option>
+              </select>
+            </label>
+            <button class="button button-small button-ghost" id="clearFilters" type="button">Limpar filtros</button>
+          </div>
+        </div>
+
+        <div class="results-summary" id="authorResultsSummary" aria-live="polite"></div>
+        <div class="author-grid" id="authorGrid"></div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="linha-do-tempo" aria-labelledby="timelineTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">LINHA DO TEMPO</p>
+          <h2 id="timelineTitle">A condição humana através dos séculos</h2>
+          <p>Uma visão histórica dos movimentos, autores e obras presentes no painel.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section library-section" id="biblioteca" aria-labelledby="libraryTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">BIBLIOTECA E DOCUMENTOS</p>
+          <h2 id="libraryTitle">Materiais para leitura e aprofundamento</h2>
+          <p>Espaço preparado para PDFs, Google Docs, artigos, vídeos, podcasts e apresentações.</p>
+        </div>
+
+        <div class="library-toolbar reveal">
+          <div class="library-tabs" id="libraryTabs" role="tablist" aria-label="Filtrar materiais por categoria"></div>
+          <label class="search-field compact-search">
+            <span class="sr-only">Pesquisar materiais</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="resourceSearch" type="search" placeholder="Pesquisar material..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+      </div>
+    </section>
+
+    <section class="section questions-section" id="questoes" aria-labelledby="questionsTitle">
+      <div class="container questions-layout">
+        <div class="section-heading reveal">
+          <p class="section-kicker">QUESTÕES PARA PENSAR</p>
+          <h2 id="questionsTitle">A leitura começa com uma pergunta</h2>
+          <p>Use as questões em debates, produções escritas, fóruns ou atividades de interpretação.</p>
+        </div>
+
+        <div class="question-stage reveal" aria-live="polite">
+          <span class="question-number" id="questionNumber">01</span>
+          <blockquote id="questionText"></blockquote>
+          <div class="question-controls">
+            <button class="icon-button" id="previousQuestion" type="button" aria-label="Questão anterior">←</button>
+            <button class="button button-primary" id="randomQuestion" type="button">Nova questão</button>
+            <button class="icon-button" id="nextQuestion" type="button" aria-label="Próxima questão">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-card reveal">
+          <p class="section-kicker">SOBRE O PAINEL</p>
+          <h2 id="aboutTitle">Literatura como experiência, filosofia como investigação</h2>
+          <p>
+            O painel foi concebido para reunir autores, obras, contextos históricos e materiais complementares em um ambiente de navegação clara, reflexiva e visualmente envolvente.
+          </p>
+          <p>
+            Os conteúdos podem ser ampliados gradualmente por meio do arquivo <code>dados.js</code>, sem necessidade de reconstruir toda a página.
+          </p>
+        </div>
+
+        <div class="about-values reveal">
+          <article>
+            <span aria-hidden="true">01</span>
+            <h3>Leitura contextualizada</h3>
+            <p>Autores e obras vinculados a períodos, movimentos literários e problemas filosóficos.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">02</span>
+            <h3>Navegação acessível</h3>
+            <p>Layout responsivo, fontes legíveis, foco visível e respeito à redução de movimentos.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">03</span>
+            <h3>Expansão simples</h3>
+            <p>Novos PDFs, Google Docs, vídeos e autores podem ser incluídos diretamente no arquivo de dados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">CONDIÇÃO HUMANA</p>
+        <p>Literatura, Filosofia e os grandes dilemas da existência.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <a href="#capitulos">Capítulos</a>
+        <a href="#autores">Autores</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <p class="footer-note">
+        Os materiais complementares podem direcionar para plataformas externas.
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
+
+  <div class="modal" id="contentModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar janela">×</button>
+      <div class="modal-content" id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

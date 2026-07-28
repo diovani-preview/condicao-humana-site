@@ -1,0 +1,2952 @@
+==========================================================================================
+ARQUIVO: index.html
+==========================================================================================
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Condição Humana — Literatura, Filosofia e os grandes dilemas da existência." />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Condição Humana | Literatura e Filosofia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" type="text/css" />
+  <script src="./dados.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div class="reading-progress" aria-hidden="true">
+    <span id="readingProgressBar"></span>
+  </div>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Condição Humana — página inicial">
+        <span class="brand-symbol" aria-hidden="true">◈</span>
+        <span>
+          <strong>CONDIÇÃO HUMANA</strong>
+          <small>Literatura e Filosofia</small>
+        </span>
+      </a>
+
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#capitulos">Capítulos</a>
+        <a href="#autores">Autores</a>
+        <a href="#linha-do-tempo">Linha do tempo</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#questoes">Questões</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">PAINEL LITERÁRIO-FILOSÓFICO</p>
+        <h1 id="heroTitle">CONDIÇÃO<br /><span>HUMANA</span></h1>
+        <p class="hero-subtitle">Literatura, Filosofia e os grandes dilemas da existência</p>
+        <p class="hero-intro">
+          Entre palavras, escolhas, memórias e conflitos, a literatura revela aquilo que significa ser humano.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#capitulos">Explorar os capítulos</a>
+          <a class="button button-ghost" href="#autores">Conhecer os autores</a>
+        </div>
+
+        <div class="hero-words" aria-label="Temas principais">
+          <span>Identidade</span>
+          <span>Existência</span>
+          <span>Liberdade</span>
+          <span>Poder</span>
+          <span>Memória</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#apresentacao" aria-label="Continuar para a apresentação">
+        <span>Explorar</span>
+        <b aria-hidden="true">↓</b>
+      </a>
+    </section>
+
+    <section class="section intro-section" id="apresentacao">
+      <div class="container split-layout reveal">
+        <div>
+          <p class="section-kicker">UM PERCURSO DE LEITURA</p>
+          <h2>Grandes obras, grandes perguntas</h2>
+        </div>
+        <div class="prose-column">
+          <p>
+            A literatura apresenta personagens diante de escolhas, perdas, conflitos, injustiças, dúvidas e transformações.
+            A filosofia investiga os problemas presentes nessas experiências.
+          </p>
+          <p>
+            Este painel organiza autores de diferentes épocas em cinco capítulos temáticos, cada um orientado por uma questão filosófica central.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chapters-section" id="capitulos" aria-labelledby="chaptersTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">CINCO PERCURSOS</p>
+          <h2 id="chaptersTitle">Questões que atravessam o tempo</h2>
+          <p>Cada capítulo reúne autores, obras, conceitos filosóficos, questões para debate e materiais complementares.</p>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </div>
+    </section>
+
+    <section class="section authors-section" id="autores" aria-labelledby="authorsTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">AUTORES E PERCURSOS</p>
+          <h2 id="authorsTitle">Vozes que interpretam a condição humana</h2>
+          <p>Pesquise por nome, obra, tema ou período histórico.</p>
+        </div>
+
+        <div class="filter-panel reveal" aria-label="Filtros de autores">
+          <label class="search-field">
+            <span class="sr-only">Pesquisar autores</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="authorSearch" type="search" placeholder="Pesquisar autor, obra ou tema..." autocomplete="off" />
+          </label>
+
+          <div class="filter-row">
+            <label>
+              <span>Capítulo</span>
+              <select id="chapterFilter">
+                <option value="todos">Todos os capítulos</option>
+              </select>
+            </label>
+            <label>
+              <span>Período</span>
+              <select id="periodFilter">
+                <option value="todos">Todos os períodos</option>
+              </select>
+            </label>
+            <button class="button button-small button-ghost" id="clearFilters" type="button">Limpar filtros</button>
+          </div>
+        </div>
+
+        <div class="results-summary" id="authorResultsSummary" aria-live="polite"></div>
+        <div class="author-grid" id="authorGrid"></div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="linha-do-tempo" aria-labelledby="timelineTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">LINHA DO TEMPO</p>
+          <h2 id="timelineTitle">A condição humana através dos séculos</h2>
+          <p>Uma visão histórica dos movimentos, autores e obras presentes no painel.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section library-section" id="biblioteca" aria-labelledby="libraryTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">BIBLIOTECA E DOCUMENTOS</p>
+          <h2 id="libraryTitle">Materiais para leitura e aprofundamento</h2>
+          <p>Espaço preparado para PDFs, Google Docs, artigos, vídeos, podcasts e apresentações.</p>
+        </div>
+
+        <div class="library-toolbar reveal">
+          <div class="library-tabs" id="libraryTabs" role="tablist" aria-label="Filtrar materiais por categoria"></div>
+          <label class="search-field compact-search">
+            <span class="sr-only">Pesquisar materiais</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="resourceSearch" type="search" placeholder="Pesquisar material..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+      </div>
+    </section>
+
+    <section class="section questions-section" id="questoes" aria-labelledby="questionsTitle">
+      <div class="container questions-layout">
+        <div class="section-heading reveal">
+          <p class="section-kicker">QUESTÕES PARA PENSAR</p>
+          <h2 id="questionsTitle">A leitura começa com uma pergunta</h2>
+          <p>Use as questões em debates, produções escritas, fóruns ou atividades de interpretação.</p>
+        </div>
+
+        <div class="question-stage reveal" aria-live="polite">
+          <span class="question-number" id="questionNumber">01</span>
+          <blockquote id="questionText"></blockquote>
+          <div class="question-controls">
+            <button class="icon-button" id="previousQuestion" type="button" aria-label="Questão anterior">←</button>
+            <button class="button button-primary" id="randomQuestion" type="button">Nova questão</button>
+            <button class="icon-button" id="nextQuestion" type="button" aria-label="Próxima questão">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-card reveal">
+          <p class="section-kicker">SOBRE O PAINEL</p>
+          <h2 id="aboutTitle">Literatura como experiência, filosofia como investigação</h2>
+          <p>
+            O painel foi concebido para reunir autores, obras, contextos históricos e materiais complementares em um ambiente de navegação clara, reflexiva e visualmente envolvente.
+          </p>
+          <p>
+            Os conteúdos podem ser ampliados gradualmente por meio do arquivo <code>dados.js</code>, sem necessidade de reconstruir toda a página.
+          </p>
+        </div>
+
+        <div class="about-values reveal">
+          <article>
+            <span aria-hidden="true">01</span>
+            <h3>Leitura contextualizada</h3>
+            <p>Autores e obras vinculados a períodos, movimentos literários e problemas filosóficos.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">02</span>
+            <h3>Navegação acessível</h3>
+            <p>Layout responsivo, fontes legíveis, foco visível e respeito à redução de movimentos.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">03</span>
+            <h3>Expansão simples</h3>
+            <p>Novos PDFs, Google Docs, vídeos e autores podem ser incluídos diretamente no arquivo de dados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">CONDIÇÃO HUMANA</p>
+        <p>Literatura, Filosofia e os grandes dilemas da existência.</p>
+      </div>
+      <nav aria-label="Navegação do rodapé">
+        <a href="#capitulos">Capítulos</a>
+        <a href="#autores">Autores</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <p class="footer-note">
+        Os materiais complementares podem direcionar para plataformas externas.
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
+
+  <div class="modal" id="contentModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar janela">×</button>
+      <div class="modal-content" id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
+
+
+==========================================================================================
+ARQUIVO: styles.css
+==========================================================================================
+
+:root {
+  --bg: #080b10;
+  --bg-soft: #0e131c;
+  --surface: rgba(18, 24, 34, 0.78);
+  --surface-strong: #141a24;
+  --text: #f4efe6;
+  --muted: #b7b0a3;
+  --gold: #c9a86a;
+  --gold-soft: #e4cf9b;
+  --line: rgba(224, 202, 154, 0.18);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --header-height: 78px;
+  --max-width: 1220px;
+  --chapter-accent: #7d95d9;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(69, 87, 122, 0.14), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(114, 73, 54, 0.12), transparent 28%),
+    var(--bg);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+::selection {
+  color: #121212;
+  background: var(--gold-soft);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+code {
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gold-soft);
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--max-width));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  color: #101010;
+  background: var(--gold-soft);
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1001;
+  height: 3px;
+  background: transparent;
+}
+
+.reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: var(--header-height);
+  border-bottom: 1px solid transparent;
+  background: rgba(8, 11, 16, 0.5);
+  backdrop-filter: blur(18px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.scrolled {
+  border-color: var(--line);
+  background: rgba(8, 11, 16, 0.92);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: max-content;
+}
+
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold-soft);
+  font-size: 1.25rem;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.015);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.11em;
+}
+
+.brand small {
+  margin-top: -0.1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 0.45rem 0;
+  color: #d7d1c5;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after,
+.main-nav a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.menu-button {
+  display: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.menu-button span:not(.sr-only) {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-button.is-open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-button.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button.is-open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(var(--header-height) + 80px) 0 100px;
+  background:
+    linear-gradient(180deg, rgba(8, 11, 16, 0.1), rgba(8, 11, 16, 0.72)),
+    radial-gradient(circle at 50% 35%, rgba(44, 59, 87, 0.28), transparent 35%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0.38;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -240px;
+  z-index: -2;
+  width: min(900px, 90vw);
+  height: 480px;
+  border: 1px solid rgba(224, 202, 154, 0.2);
+  border-radius: 50%;
+  box-shadow: 0 0 100px rgba(201, 168, 106, 0.12);
+  transform: translateX(-50%);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: -2;
+  border: 1px solid rgba(228, 207, 155, 0.12);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  top: 16%;
+  right: -160px;
+  width: 520px;
+  height: 520px;
+}
+
+.orbit-two {
+  top: 34%;
+  left: -110px;
+  width: 300px;
+  height: 300px;
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 1rem;
+  color: var(--gold-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  font-weight: 600;
+  line-height: 0.72;
+  letter-spacing: 0.01em;
+  text-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 239, 230, 0.58);
+}
+
+.hero-subtitle {
+  margin: 2.3rem auto 0;
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.hero-intro {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  color: #d0c8ba;
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:focus-visible,
+.icon-button:focus-visible,
+.chapter-card:focus-visible,
+.author-card:focus-visible,
+.resource-card:focus-visible,
+.menu-button:focus-visible,
+.modal-close:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(228, 207, 155, 0.62);
+  outline-offset: 3px;
+}
+
+.button-primary {
+  color: #17130d;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  box-shadow: 0 12px 32px rgba(201, 168, 106, 0.2);
+}
+
+.button-primary:hover {
+  background: linear-gradient(135deg, #ecdba9, #d1ae6d);
+}
+
+.button-ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.button-ghost:hover {
+  border-color: rgba(228, 207, 155, 0.38);
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.button-small {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  font-size: 0.78rem;
+}
+
+.hero-words {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 3rem;
+}
+
+.hero-words span {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: #bcb5a8;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #aaa397;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.scroll-cue b {
+  font-size: 1.2rem;
+  animation: float 1.7s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(6px); }
+}
+
+.section {
+  position: relative;
+  padding: 112px 0;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.intro-section {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent);
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.section h2,
+.modal h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.prose-column {
+  color: #cec7bb;
+  font-size: 1.06rem;
+}
+
+.prose-column p:first-child {
+  margin-top: 0;
+}
+
+.section-heading {
+  max-width: 820px;
+  margin-bottom: 3.2rem;
+}
+
+.section-heading p:last-child {
+  max-width: 720px;
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+}
+
+.chapters-section {
+  background:
+    radial-gradient(circle at 10% 35%, rgba(72, 90, 128, 0.1), transparent 25%),
+    linear-gradient(180deg, #0b0f16, #080b10);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.2rem;
+}
+
+.chapter-card {
+  --accent: #7d95d9;
+  position: relative;
+  grid-column: span 4;
+  min-height: 380px;
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(4, 6, 10, 0.82) 76%),
+    radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 32%),
+    linear-gradient(145deg, #151b26, #0d1118);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.chapter-card:nth-child(4),
+.chapter-card:nth-child(5) {
+  grid-column: span 6;
+}
+
+.chapter-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: translateY(-8px);
+}
+
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 50%;
+}
+
+.chapter-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.35;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 54px;
+}
+
+.chapter-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: color-mix(in srgb, var(--accent) 75%, #fff);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chapter-index::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.chapter-card-content {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+}
+
+.chapter-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 600;
+}
+
+.chapter-question {
+  max-width: 32rem;
+  margin: 0.7rem 0 1.25rem;
+  color: #d0c9bd;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.chapter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: #a9a297;
+  font-size: 0.76rem;
+}
+
+.chapter-open {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 1.25rem;
+}
+
+.authors-section {
+  background: linear-gradient(180deg, #080b10, #0c1017);
+}
+
+.filter-panel,
+.library-toolbar {
+  margin-bottom: 2.2rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: var(--shadow);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.search-field > span {
+  color: var(--gold-soft);
+  font-size: 1.25rem;
+}
+
+.search-field input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  background: transparent;
+}
+
+.search-field input::placeholder {
+  color: #8f8a81;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.filter-row label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.filter-row label > span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+select {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--text);
+  background: #131923;
+}
+
+.results-summary {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.author-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.author-card {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  padding: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+    var(--surface);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.author-card:hover {
+  border-color: rgba(228, 207, 155, 0.3);
+  transform: translateY(-5px);
+}
+
+.author-card::after {
+  content: attr(data-initials);
+  position: absolute;
+  right: 0.7rem;
+  bottom: -1.3rem;
+  color: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.author-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.author-period {
+  display: inline-flex;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--gold-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.author-card h3 {
+  margin: 1.2rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.author-country {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.author-summary {
+  margin: 1.1rem 0 0;
+  color: #c6c0b5;
+  font-size: 0.92rem;
+}
+
+.author-tags,
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+.author-tags span,
+.modal-tags span {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  color: #b9b2a7;
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 0.69rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  text-align: center;
+}
+
+.timeline-section {
+  background:
+    radial-gradient(circle at 92% 15%, rgba(107, 74, 54, 0.12), transparent 24%),
+    #0b0e14;
+}
+
+.timeline {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--line), rgba(228, 207, 155, 0.42), var(--line));
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3.5rem;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  grid-column: 2;
+}
+
+.timeline-item:nth-child(even) .timeline-date {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 0.3rem;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  border: 3px solid #0b0e14;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 0 1px var(--gold-soft), 0 0 24px rgba(228, 207, 155, 0.26);
+  transform: translateX(-50%);
+}
+
+.timeline-date {
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.timeline-content {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.timeline-content h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+}
+
+.timeline-content p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.library-section {
+  background: linear-gradient(180deg, #090c12, #0c1118);
+}
+
+.library-toolbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 0.4fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.library-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.library-tab {
+  min-height: 40px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #c3bcae;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.library-tab.active,
+.library-tab:hover {
+  color: #15110b;
+  background: var(--gold-soft);
+}
+
+.compact-search {
+  min-height: 44px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.resource-card {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  padding: 1.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.resource-card:hover {
+  border-color: rgba(228, 207, 155, 0.3);
+  transform: translateY(-5px);
+}
+
+.resource-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.resource-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  color: var(--gold-soft);
+  background: rgba(228, 207, 155, 0.08);
+  font-size: 1.2rem;
+}
+
+.resource-type {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.resource-card h3 {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+
+.resource-card p {
+  margin: 0.8rem 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.resource-card .button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.questions-section {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(79, 96, 134, 0.18), transparent 25%),
+    #080b10;
+}
+
+.questions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.question-stage {
+  position: relative;
+  min-height: 430px;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)),
+    radial-gradient(circle at 85% 15%, rgba(228, 207, 155, 0.1), transparent 28%);
+  box-shadow: var(--shadow);
+}
+
+.question-number {
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.question-stage blockquote {
+  margin: 3rem 0 5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.question-controls {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.035);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.about-section {
+  background: #0c1017;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+}
+
+.about-card,
+.about-values article {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.about-card {
+  padding: clamp(1.6rem, 4vw, 3rem);
+}
+
+.about-card p:not(.section-kicker) {
+  color: var(--muted);
+}
+
+.about-values {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.about-values article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  padding: 1.3rem;
+}
+
+.about-values article > span {
+  grid-row: span 2;
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+}
+
+.about-values h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.about-values p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  padding: 54px 0;
+  border-top: 1px solid var(--line);
+  background: #06080c;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1fr;
+  align-items: start;
+  gap: 2rem;
+}
+
+.footer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-grid p:not(.footer-title),
+.footer-note {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.footer-grid nav {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.footer-grid nav a:hover {
+  color: var(--gold-soft);
+}
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 800;
+  display: grid;
+  width: 48px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(13, 17, 24, 0.9);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+}
+
+.modal.open {
+  display: block;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 7, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+.modal-dialog {
+  position: relative;
+  width: min(calc(100% - 32px), 930px);
+  max-height: calc(100svh - 40px);
+  margin: 20px auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #10151e;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, 0.65);
+}
+
+.modal-close {
+  position: sticky;
+  top: 16px;
+  z-index: 5;
+  display: grid;
+  width: 46px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 16px 16px 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(8, 11, 16, 0.9);
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.modal-content {
+  padding: 0 2rem 2.3rem;
+}
+
+.modal-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -2rem 2rem;
+  padding: 1rem 2rem 2.4rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--modal-accent, #7d95d9) 28%, transparent), transparent 28%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.03), transparent);
+}
+
+.modal-hero .section-kicker {
+  margin-bottom: 0.7rem;
+}
+
+.modal-subtitle {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.modal-panel {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.modal-panel.full {
+  grid-column: 1 / -1;
+}
+
+.modal-panel h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.modal-panel p,
+.modal-panel li {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.modal-panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.modal-list-clean {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.modal-list-clean li {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 3000;
+  max-width: min(360px, calc(100% - 48px));
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: #151b25;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1040px) {
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    right: 20px;
+    left: 20px;
+    display: none;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(9, 12, 17, 0.98);
+    box-shadow: var(--shadow);
+  }
+
+  .main-nav.open {
+    display: grid;
+  }
+
+  .main-nav a {
+    padding: 0.8rem;
+    border-radius: 10px;
+  }
+
+  .main-nav a:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .author-grid,
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .library-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .questions-layout,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .container {
+    width: min(calc(100% - 28px), var(--max-width));
+  }
+
+  .section {
+    padding: 84px 0;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 52px);
+  }
+
+  .hero h1 {
+    font-size: clamp(4.3rem, 24vw, 7.2rem);
+    line-height: 0.78;
+  }
+
+  .hero h1 span {
+    display: inline-block;
+  }
+
+  .split-layout,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-card,
+  .chapter-card:nth-child(4),
+  .chapter-card:nth-child(5) {
+    grid-column: 1 / -1;
+    min-height: 350px;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .author-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding-left: 34px;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-date {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  .timeline-dot {
+    left: 10px;
+  }
+
+  .question-stage {
+    min-height: 460px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dialog {
+    width: min(calc(100% - 16px), 930px);
+    max-height: calc(100svh - 16px);
+    margin: 8px auto;
+    border-radius: 18px;
+  }
+
+  .modal-content {
+    padding: 0 1rem 1.4rem;
+  }
+
+  .modal-hero {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand small {
+    display: none;
+  }
+
+  .hero-actions,
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-words {
+    gap: 0.45rem;
+  }
+
+  .hero-words span {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .chapter-card {
+    padding: 1.1rem;
+  }
+
+  .chapter-card-content {
+    right: 1.1rem;
+    bottom: 1.1rem;
+    left: 1.1rem;
+  }
+
+  .question-stage {
+    padding: 1.3rem;
+  }
+
+  .question-stage blockquote {
+    margin-top: 2rem;
+    font-size: 2rem;
+  }
+
+  .question-controls {
+    right: 1.3rem;
+    bottom: 1.3rem;
+    left: 1.3rem;
+  }
+
+  .question-controls .button {
+    padding-inline: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+==========================================================================================
+ARQUIVO: dados.js
+==========================================================================================
+
+/*
+  CONDIÇÃO HUMANA — ARQUIVO DE DADOS
+  -----------------------------------
+  Edite este arquivo para incluir novos autores, obras e materiais externos.
+  Para links ainda não definidos, mantenha url: "#".
+*/
+
+const CAPITULOS = [
+  {
+    id: "identidade",
+    numero: "01",
+    titulo: "Identidade",
+    cor: "#738bd0",
+    questao: "Quem somos e até que ponto conhecemos a nós mesmos?",
+    descricao: "Investiga identidade, consciência, memória, aparência, realidade e construção do eu.",
+    temas: ["identidade", "consciência", "memória", "autoconhecimento", "subjetividade", "alienação"],
+    filosofos: ["Sócrates", "Platão", "Descartes", "David Hume", "Nietzsche", "Paul Ricoeur"],
+    atividades: [
+      "Produzir um autorretrato filosófico.",
+      "Comparar memória, identidade e ponto de vista em diferentes narradores.",
+      "Analisar a transformação de Gregor Samsa em A Metamorfose.",
+      "Criar um mapa da identidade de uma personagem literária."
+    ]
+  },
+  {
+    id: "existencia",
+    numero: "02",
+    titulo: "Existência",
+    cor: "#876cac",
+    questao: "A vida possui sentido diante do sofrimento, da morte e da solidão?",
+    descricao: "Reúne reflexões sobre absurdo, angústia, finitude, esperança, fé e busca de sentido.",
+    temas: ["sentido da vida", "absurdo", "angústia", "solidão", "morte", "esperança"],
+    filosofos: ["Epicuro", "Kierkegaard", "Nietzsche", "Heidegger", "Camus", "Sartre"],
+    atividades: [
+      "Comparar o absurdo em Camus e Kafka.",
+      "Escrever sobre aquilo que torna uma vida significativa.",
+      "Analisar a consciência da morte em A Morte de Ivan Ilitch.",
+      "Construir uma linha do tempo das crises de uma personagem."
+    ]
+  },
+  {
+    id: "liberdade",
+    numero: "03",
+    titulo: "Liberdade",
+    cor: "#c59b58",
+    questao: "Somos verdadeiramente livres e responsáveis por nossas escolhas?",
+    descricao: "Explora liberdade, culpa, dever, responsabilidade, intenção, consequência, bem e mal.",
+    temas: ["liberdade", "responsabilidade", "culpa", "dever", "escolha", "bem e mal"],
+    filosofos: ["Aristóteles", "Santo Agostinho", "Kant", "Nietzsche", "Sartre", "Simone de Beauvoir"],
+    atividades: [
+      "Realizar um tribunal filosófico de uma personagem.",
+      "Comparar intenção e consequência em um dilema moral.",
+      "Elaborar uma árvore de decisões.",
+      "Produzir uma carta de defesa ou acusação de uma personagem."
+    ]
+  },
+  {
+    id: "poder",
+    numero: "04",
+    titulo: "Poder",
+    cor: "#9f5f58",
+    questao: "Como o poder, a desigualdade e a violência podem desumanizar as pessoas?",
+    descricao: "Aborda autoritarismo, vigilância, pobreza, racismo, exploração, tecnologia e resistência.",
+    temas: ["poder", "desigualdade", "violência", "vigilância", "racismo", "resistência"],
+    filosofos: ["Hobbes", "Rousseau", "Marx", "Hannah Arendt", "Foucault", "Achille Mbembe"],
+    atividades: [
+      "Mapear as formas de poder presentes em uma obra.",
+      "Comparar 1984 com formas contemporâneas de vigilância.",
+      "Analisar a linguagem como instrumento de controle.",
+      "Elaborar uma carta de direitos para uma sociedade fictícia."
+    ]
+  },
+  {
+    id: "memoria",
+    numero: "05",
+    titulo: "Memória",
+    cor: "#708d7f",
+    questao: "Como a memória, a história e as narrativas constroem nossa identidade?",
+    descricao: "Relaciona memória individual e coletiva, história, ancestralidade, testemunho e pertencimento.",
+    temas: ["memória", "história", "identidade cultural", "ancestralidade", "testemunho", "esquecimento"],
+    filosofos: ["Santo Agostinho", "Walter Benjamin", "Maurice Halbwachs", "Paul Ricoeur", "Foucault", "Ailton Krenak"],
+    atividades: [
+      "Construir uma árvore de memórias familiares ou comunitárias.",
+      "Comparar memória individual e memória coletiva.",
+      "Analisar a repetição histórica em Cem Anos de Solidão.",
+      "Criar um arquivo digital de narrativas da comunidade."
+    ]
+  }
+];
+
+const AUTORES = [
+  {
+    id: "machado-assis",
+    nome: "Machado de Assis",
+    pais: "Brasil",
+    periodo: "Século XIX",
+    movimento: "Realismo brasileiro",
+    capitulos: ["identidade", "liberdade", "memoria"],
+    resumo: "Investiga autoengano, memória, interesses pessoais, ciúme, hipocrisia e limites do narrador.",
+    obras: ["Dom Casmurro", "Memórias Póstumas de Brás Cubas", "Quincas Borba"],
+    temas: ["identidade", "memória", "autoengano", "moralidade"]
+  },
+  {
+    id: "clarice-lispector",
+    nome: "Clarice Lispector",
+    pais: "Brasil",
+    periodo: "Século XX",
+    movimento: "Modernismo brasileiro",
+    capitulos: ["identidade", "existencia"],
+    resumo: "Explora consciência, linguagem, estranhamento, existência, identidade e incomunicabilidade.",
+    obras: ["A Hora da Estrela", "A Paixão Segundo G.H.", "Perto do Coração Selvagem"],
+    temas: ["consciência", "existência", "identidade", "linguagem"]
+  },
+  {
+    id: "franz-kafka",
+    nome: "Franz Kafka",
+    pais: "Império Austro-Húngaro / Tchéquia",
+    periodo: "Século XX",
+    movimento: "Modernismo europeu",
+    capitulos: ["identidade", "existencia", "poder"],
+    resumo: "Representa alienação, absurdo, burocracia, impotência e perda da identidade.",
+    obras: ["A Metamorfose", "O Processo", "O Castelo"],
+    temas: ["alienação", "absurdo", "burocracia", "identidade"]
+  },
+  {
+    id: "fernando-pessoa",
+    nome: "Fernando Pessoa",
+    pais: "Portugal",
+    periodo: "Século XX",
+    movimento: "Modernismo português",
+    capitulos: ["identidade", "existencia"],
+    resumo: "Examina a multiplicidade do eu, a fragmentação da identidade e a inquietação existencial.",
+    obras: ["Livro do Desassossego", "Mensagem", "Poemas dos heterônimos"],
+    temas: ["multiplicidade do eu", "identidade", "angústia", "linguagem"]
+  },
+  {
+    id: "jorge-luis-borges",
+    nome: "Jorge Luis Borges",
+    pais: "Argentina",
+    periodo: "Século XX",
+    movimento: "Literatura fantástica",
+    capitulos: ["identidade", "memoria"],
+    resumo: "Relaciona tempo, memória, infinito, labirinto, realidade e conhecimento.",
+    obras: ["Ficções", "O Aleph", "O Livro de Areia"],
+    temas: ["tempo", "memória", "realidade", "conhecimento"]
+  },
+  {
+    id: "virginia-woolf",
+    nome: "Virginia Woolf",
+    pais: "Reino Unido",
+    periodo: "Século XX",
+    movimento: "Modernismo inglês",
+    capitulos: ["identidade", "memoria"],
+    resumo: "Investiga vida interior, memória, tempo, identidade e experiência feminina.",
+    obras: ["Mrs. Dalloway", "Ao Farol", "Orlando"],
+    temas: ["consciência", "memória", "tempo", "identidade"]
+  },
+  {
+    id: "fiodor-dostoievski",
+    nome: "Fiódor Dostoiévski",
+    pais: "Rússia",
+    periodo: "Século XIX",
+    movimento: "Realismo russo",
+    capitulos: ["existencia", "liberdade"],
+    resumo: "Aprofunda culpa, sofrimento, fé, liberdade, responsabilidade e conflito interior.",
+    obras: ["Crime e Castigo", "Os Irmãos Karamázov", "Memórias do Subsolo"],
+    temas: ["culpa", "liberdade", "sofrimento", "responsabilidade"]
+  },
+  {
+    id: "albert-camus",
+    nome: "Albert Camus",
+    pais: "França / Argélia",
+    periodo: "Século XX",
+    movimento: "Literatura do absurdo",
+    capitulos: ["existencia", "liberdade"],
+    resumo: "Discute absurdo, morte, revolta, solidariedade e busca de sentido.",
+    obras: ["O Estrangeiro", "A Peste", "O Mito de Sísifo"],
+    temas: ["absurdo", "revolta", "morte", "solidariedade"]
+  },
+  {
+    id: "jean-paul-sartre",
+    nome: "Jean-Paul Sartre",
+    pais: "França",
+    periodo: "Século XX",
+    movimento: "Existencialismo",
+    capitulos: ["existencia", "liberdade"],
+    resumo: "Relaciona existência, angústia, escolha, responsabilidade e relação com o outro.",
+    obras: ["A Náusea", "Entre Quatro Paredes", "As Moscas"],
+    temas: ["existência", "liberdade", "angústia", "responsabilidade"]
+  },
+  {
+    id: "liev-tolstoi",
+    nome: "Liev Tolstói",
+    pais: "Rússia",
+    periodo: "Século XIX",
+    movimento: "Realismo russo",
+    capitulos: ["existencia", "liberdade"],
+    resumo: "Reflete sobre finitude, autenticidade, culpa, espiritualidade e revisão da própria vida.",
+    obras: ["A Morte de Ivan Ilitch", "Guerra e Paz", "Anna Kariênina"],
+    temas: ["morte", "autenticidade", "culpa", "sentido da vida"]
+  },
+  {
+    id: "jose-saramago",
+    nome: "José Saramago",
+    pais: "Portugal",
+    periodo: "Século XX e XXI",
+    movimento: "Literatura contemporânea",
+    capitulos: ["existencia", "liberdade", "poder"],
+    resumo: "Investiga fragilidade social, poder, morte, responsabilidade coletiva e solidariedade.",
+    obras: ["Ensaio sobre a Cegueira", "A Caverna", "As Intermitências da Morte"],
+    temas: ["poder", "morte", "solidariedade", "responsabilidade coletiva"]
+  },
+  {
+    id: "guimaraes-rosa",
+    nome: "João Guimarães Rosa",
+    pais: "Brasil",
+    periodo: "Século XX",
+    movimento: "Modernismo brasileiro",
+    capitulos: ["existencia", "liberdade"],
+    resumo: "Reflete sobre medo, destino, bem, mal, linguagem e travessia existencial.",
+    obras: ["Grande Sertão: Veredas", "Sagarana", "Primeiras Estórias"],
+    temas: ["bem e mal", "destino", "linguagem", "existência"]
+  },
+  {
+    id: "william-shakespeare",
+    nome: "William Shakespeare",
+    pais: "Inglaterra",
+    periodo: "Séculos XVI e XVII",
+    movimento: "Renascimento inglês",
+    capitulos: ["liberdade", "poder"],
+    resumo: "Apresenta ambição, poder, culpa, vingança, dúvida e consequências das escolhas.",
+    obras: ["Hamlet", "Macbeth", "Rei Lear"],
+    temas: ["ambição", "culpa", "poder", "escolha"]
+  },
+  {
+    id: "simone-de-beauvoir",
+    nome: "Simone de Beauvoir",
+    pais: "França",
+    periodo: "Século XX",
+    movimento: "Existencialismo",
+    capitulos: ["liberdade", "identidade"],
+    resumo: "Relaciona liberdade, responsabilidade, opressão e construção da identidade.",
+    obras: ["Todos os Homens São Mortais", "A Convidada", "Os Mandarins"],
+    temas: ["liberdade", "responsabilidade", "opressão", "identidade"]
+  },
+  {
+    id: "george-orwell",
+    nome: "George Orwell",
+    pais: "Reino Unido",
+    periodo: "Século XX",
+    movimento: "Literatura política e distópica",
+    capitulos: ["poder"],
+    resumo: "Critica autoritarismo, vigilância, propaganda, censura e manipulação da verdade.",
+    obras: ["1984", "A Revolução dos Bichos", "Na Pior em Paris e Londres"],
+    temas: ["autoritarismo", "vigilância", "linguagem", "propaganda"]
+  },
+  {
+    id: "aldous-huxley",
+    nome: "Aldous Huxley",
+    pais: "Reino Unido",
+    periodo: "Século XX",
+    movimento: "Literatura distópica",
+    capitulos: ["poder"],
+    resumo: "Problematiza condicionamento, consumo, tecnologia, prazer e controle social.",
+    obras: ["Admirável Mundo Novo", "A Ilha", "Contraponto"],
+    temas: ["tecnologia", "controle social", "consumo", "condicionamento"]
+  },
+  {
+    id: "graciliano-ramos",
+    nome: "Graciliano Ramos",
+    pais: "Brasil",
+    periodo: "Século XX",
+    movimento: "Modernismo brasileiro",
+    capitulos: ["poder", "existencia"],
+    resumo: "Denuncia miséria, autoritarismo, exploração, seca e desumanização.",
+    obras: ["Vidas Secas", "Memórias do Cárcere", "São Bernardo"],
+    temas: ["pobreza", "autoritarismo", "desumanização", "violência"]
+  },
+  {
+    id: "lima-barreto",
+    nome: "Lima Barreto",
+    pais: "Brasil",
+    periodo: "Século XX",
+    movimento: "Pré-modernismo brasileiro",
+    capitulos: ["poder", "identidade"],
+    resumo: "Critica burocracia, racismo, nacionalismo e exclusão social.",
+    obras: ["Triste Fim de Policarpo Quaresma", "Clara dos Anjos", "Recordações do Escrivão Isaías Caminha"],
+    temas: ["racismo", "burocracia", "nacionalismo", "exclusão"]
+  },
+  {
+    id: "carolina-maria",
+    nome: "Carolina Maria de Jesus",
+    pais: "Brasil",
+    periodo: "Século XX",
+    movimento: "Literatura de testemunho",
+    capitulos: ["poder", "memoria"],
+    resumo: "Registra fome, pobreza urbana, racismo, maternidade e exclusão social.",
+    obras: ["Quarto de Despejo", "Casa de Alvenaria", "Diário de Bitita"],
+    temas: ["fome", "racismo", "memória social", "exclusão"]
+  },
+  {
+    id: "conceicao-evaristo",
+    nome: "Conceição Evaristo",
+    pais: "Brasil",
+    periodo: "Contemporâneo",
+    movimento: "Literatura brasileira contemporânea",
+    capitulos: ["poder", "memoria", "identidade"],
+    resumo: "Relaciona escrevivência, ancestralidade, racismo, memória, violência e resistência.",
+    obras: ["Olhos d’Água", "Becos da Memória", "Ponciá Vicêncio"],
+    temas: ["ancestralidade", "racismo", "memória", "resistência"]
+  },
+  {
+    id: "toni-morrison",
+    nome: "Toni Morrison",
+    pais: "Estados Unidos",
+    periodo: "Século XX e XXI",
+    movimento: "Literatura contemporânea",
+    capitulos: ["poder", "memoria", "identidade"],
+    resumo: "Investiga escravidão, trauma, racismo, memória, identidade e pertencimento.",
+    obras: ["Amada", "O Olho Mais Azul", "Canção de Salomão"],
+    temas: ["trauma", "racismo", "memória", "identidade"]
+  },
+  {
+    id: "primo-levi",
+    nome: "Primo Levi",
+    pais: "Itália",
+    periodo: "Século XX",
+    movimento: "Literatura de testemunho",
+    capitulos: ["poder", "memoria"],
+    resumo: "Reflete sobre violência extrema, dignidade, desumanização, testemunho e memória histórica.",
+    obras: ["É Isto um Homem?", "A Trégua", "Os Afogados e os Sobreviventes"],
+    temas: ["desumanização", "testemunho", "memória", "dignidade"]
+  },
+  {
+    id: "gabriel-garcia-marquez",
+    nome: "Gabriel García Márquez",
+    pais: "Colômbia",
+    periodo: "Século XX",
+    movimento: "Realismo mágico e boom latino-americano",
+    capitulos: ["memoria", "poder", "existencia"],
+    resumo: "Relaciona solidão, memória, violência, destino, amor e repetição histórica.",
+    obras: ["Cem Anos de Solidão", "Crônica de uma Morte Anunciada", "O Coronel Não Tem Quem lhe Escreva"],
+    temas: ["solidão", "memória", "violência", "história"]
+  },
+  {
+    id: "juan-rulfo",
+    nome: "Juan Rulfo",
+    pais: "México",
+    periodo: "Século XX",
+    movimento: "Literatura latino-americana",
+    capitulos: ["memoria", "existencia"],
+    resumo: "Explora morte, ancestralidade, culpa, silêncio, violência e memória coletiva.",
+    obras: ["Pedro Páramo", "Chão em Chamas"],
+    temas: ["morte", "ancestralidade", "culpa", "memória"]
+  },
+  {
+    id: "ailton-krenak",
+    nome: "Ailton Krenak",
+    pais: "Brasil",
+    periodo: "Contemporâneo",
+    movimento: "Pensamento indígena contemporâneo",
+    capitulos: ["memoria", "poder"],
+    resumo: "Relaciona ancestralidade, natureza, identidade, território e crítica ao modelo civilizatório.",
+    obras: ["Ideias para Adiar o Fim do Mundo", "A Vida Não É Útil", "Futuro Ancestral"],
+    temas: ["ancestralidade", "natureza", "território", "identidade"]
+  }
+];
+
+const LINHA_DO_TEMPO = [
+  {
+    periodo: "Séculos XVI–XVII",
+    titulo: "Renascimento e tragédia humana",
+    descricao: "Shakespeare investiga ambição, poder, consciência, culpa e instabilidade das escolhas humanas."
+  },
+  {
+    periodo: "Século XIX",
+    titulo: "Realismo e conflitos morais",
+    descricao: "Tolstói, Dostoiévski e Machado de Assis aprofundam culpa, sociedade, memória, liberdade e autoengano."
+  },
+  {
+    periodo: "Início do século XX",
+    titulo: "Modernismo e crise do sujeito",
+    descricao: "Kafka, Pessoa, Woolf e Lima Barreto representam fragmentação, alienação, identidade e transformação social."
+  },
+  {
+    periodo: "Meados do século XX",
+    titulo: "Existencialismo, distopia e testemunho",
+    descricao: "Camus, Sartre, Orwell, Huxley, Graciliano Ramos e Primo Levi discutem absurdo, liberdade, poder e desumanização."
+  },
+  {
+    periodo: "Boom latino-americano",
+    titulo: "Memória, mito e história",
+    descricao: "García Márquez, Borges e Juan Rulfo reinventam o tempo, a memória e a experiência histórica da América Latina."
+  },
+  {
+    periodo: "Contemporaneidade",
+    titulo: "Vozes, ancestralidades e novas narrativas",
+    descricao: "Conceição Evaristo, Toni Morrison e Ailton Krenak ampliam o debate sobre identidade, memória, racismo, território e resistência."
+  }
+];
+
+const RECURSOS = [
+  {
+    id: "recurso-01",
+    titulo: "Introdução: literatura e condição humana",
+    tipo: "PDF",
+    categoria: "Textos",
+    capitulo: "todos",
+    descricao: "Material introdutório para apresentar o diálogo entre literatura e filosofia.",
+    url: "#"
+  },
+  {
+    id: "recurso-02",
+    titulo: "Roteiro de leitura — Identidade",
+    tipo: "Google Docs",
+    categoria: "Roteiros",
+    capitulo: "identidade",
+    descricao: "Documento com questões orientadoras para leitura, análise e debate.",
+    url: "#"
+  },
+  {
+    id: "recurso-03",
+    titulo: "Linha do tempo dos autores",
+    tipo: "Apresentação",
+    categoria: "Apresentações",
+    capitulo: "todos",
+    descricao: "Apresentação com autores, movimentos literários e principais obras.",
+    url: "#"
+  },
+  {
+    id: "recurso-04",
+    titulo: "Camus, Kafka e o absurdo",
+    tipo: "Artigo",
+    categoria: "Artigos",
+    capitulo: "existencia",
+    descricao: "Texto comparativo sobre absurdo, angústia e incomunicabilidade.",
+    url: "#"
+  },
+  {
+    id: "recurso-05",
+    titulo: "Liberdade e responsabilidade moral",
+    tipo: "PDF",
+    categoria: "Textos",
+    capitulo: "liberdade",
+    descricao: "Material para relacionar dilemas literários a conceitos éticos.",
+    url: "#"
+  },
+  {
+    id: "recurso-06",
+    titulo: "Distopia, vigilância e poder",
+    tipo: "Vídeo",
+    categoria: "Audiovisual",
+    capitulo: "poder",
+    descricao: "Espaço reservado para videoaula, documentário ou análise cinematográfica.",
+    url: "#"
+  },
+  {
+    id: "recurso-07",
+    titulo: "Memória individual e memória coletiva",
+    tipo: "Google Docs",
+    categoria: "Roteiros",
+    capitulo: "memoria",
+    descricao: "Atividade comparativa sobre lembrança, testemunho e identidade.",
+    url: "#"
+  },
+  {
+    id: "recurso-08",
+    titulo: "Podcast — Vozes da condição humana",
+    tipo: "Podcast",
+    categoria: "Audiovisual",
+    capitulo: "todos",
+    descricao: "Espaço para episódios sobre autores, obras e problemas filosóficos.",
+    url: "#"
+  },
+  {
+    id: "recurso-09",
+    titulo: "Atividade integradora",
+    tipo: "Google Docs",
+    categoria: "Atividades",
+    capitulo: "todos",
+    descricao: "Modelo para mostra literária, júri simulado, podcast ou vídeo-ensaio.",
+    url: "#"
+  }
+];
+
+const QUESTOES = [
+  "Somos aquilo que lembramos?",
+  "Uma pessoa pode fugir de sua própria identidade?",
+  "A liberdade existe quando não escolhemos nossas condições de vida?",
+  "O sofrimento torna a vida sem sentido?",
+  "Quem controla a linguagem controla a realidade?",
+  "O esquecimento pode ser uma forma de violência?",
+  "Uma ação injusta pode ter uma finalidade justa?",
+  "Até onde a tecnologia deve interferir na vida humana?",
+  "Uma sociedade pode ser livre e desigual ao mesmo tempo?",
+  "A literatura revela verdades que a história não consegue registrar?",
+  "É possível conhecer plenamente a si mesmo?",
+  "A responsabilidade moral diminui quando agimos sob pressão?",
+  "A memória nos liberta do passado ou nos mantém presos a ele?",
+  "O poder transforma as pessoas ou apenas revela o que já existia nelas?",
+  "A vida precisa ter um sentido universal para ser significativa?"
+];
+
+
+==========================================================================================
+ARQUIVO: script.js
+==========================================================================================
+
+"use strict";
+
+const state = {
+  chapter: "todos",
+  period: "todos",
+  authorSearch: "",
+  resourceCategory: "Todos",
+  resourceSearch: "",
+  questionIndex: 0,
+  lastFocusedElement: null
+};
+
+const elements = {
+  siteHeader: document.querySelector(".site-header"),
+  menuButton: document.getElementById("menuButton"),
+  mainNav: document.getElementById("mainNav"),
+  progressBar: document.getElementById("readingProgressBar"),
+  chapterGrid: document.getElementById("chapterGrid"),
+  authorGrid: document.getElementById("authorGrid"),
+  authorSearch: document.getElementById("authorSearch"),
+  chapterFilter: document.getElementById("chapterFilter"),
+  periodFilter: document.getElementById("periodFilter"),
+  clearFilters: document.getElementById("clearFilters"),
+  authorResultsSummary: document.getElementById("authorResultsSummary"),
+  timeline: document.getElementById("timeline"),
+  libraryTabs: document.getElementById("libraryTabs"),
+  resourceSearch: document.getElementById("resourceSearch"),
+  resourceGrid: document.getElementById("resourceGrid"),
+  questionNumber: document.getElementById("questionNumber"),
+  questionText: document.getElementById("questionText"),
+  previousQuestion: document.getElementById("previousQuestion"),
+  nextQuestion: document.getElementById("nextQuestion"),
+  randomQuestion: document.getElementById("randomQuestion"),
+  backToTop: document.getElementById("backToTop"),
+  modal: document.getElementById("contentModal"),
+  modalDialog: document.querySelector(".modal-dialog"),
+  modalContent: document.getElementById("modalContent"),
+  toast: document.getElementById("toast")
+};
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function normalizeText(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function getInitials(name) {
+  return name
+    .split(" ")
+    .filter((word) => word.length > 2)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+}
+
+function chapterById(id) {
+  return CAPITULOS.find((chapter) => chapter.id === id);
+}
+
+function renderChapters() {
+  elements.chapterGrid.innerHTML = CAPITULOS.map((chapter) => {
+    const relatedAuthors = AUTORES.filter((author) => author.capitulos.includes(chapter.id)).length;
+
+    return `
+      <article
+        class="chapter-card reveal"
+        tabindex="0"
+        role="button"
+        aria-label="Abrir capítulo ${escapeHTML(chapter.titulo)}"
+        data-chapter-id="${escapeHTML(chapter.id)}"
+        style="--accent: ${escapeHTML(chapter.cor)}"
+      >
+        <span class="chapter-index">Capítulo ${escapeHTML(chapter.numero)}</span>
+        <div class="chapter-card-content">
+          <h3>${escapeHTML(chapter.titulo)}</h3>
+          <p class="chapter-question">${escapeHTML(chapter.questao)}</p>
+          <div class="chapter-meta">
+            <span>${relatedAuthors} autores relacionados</span>
+            <span class="chapter-open" aria-hidden="true">↗</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  document.querySelectorAll("[data-chapter-id]").forEach((card) => {
+    const open = () => openChapterModal(card.dataset.chapterId);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+function populateAuthorFilters() {
+  elements.chapterFilter.insertAdjacentHTML(
+    "beforeend",
+    CAPITULOS.map((chapter) => `<option value="${chapter.id}">${escapeHTML(chapter.titulo)}</option>`).join("")
+  );
+
+  const periods = [...new Set(AUTORES.map((author) => author.periodo))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  elements.periodFilter.insertAdjacentHTML(
+    "beforeend",
+    periods.map((period) => `<option value="${escapeHTML(period)}">${escapeHTML(period)}</option>`).join("")
+  );
+}
+
+function getFilteredAuthors() {
+  const query = normalizeText(state.authorSearch);
+
+  return AUTORES.filter((author) => {
+    const chapterMatches = state.chapter === "todos" || author.capitulos.includes(state.chapter);
+    const periodMatches = state.period === "todos" || author.periodo === state.period;
+    const searchable = normalizeText([
+      author.nome,
+      author.pais,
+      author.periodo,
+      author.movimento,
+      author.resumo,
+      ...author.obras,
+      ...author.temas
+    ].join(" "));
+    const searchMatches = !query || searchable.includes(query);
+
+    return chapterMatches && periodMatches && searchMatches;
+  });
+}
+
+function renderAuthors() {
+  const authors = getFilteredAuthors();
+
+  elements.authorResultsSummary.textContent = `${authors.length} autor${authors.length === 1 ? "" : "es"} encontrado${authors.length === 1 ? "" : "s"}.`;
+
+  if (!authors.length) {
+    elements.authorGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>Nenhum autor encontrado</h3>
+        <p>Experimente alterar os filtros ou pesquisar por outro termo.</p>
+      </div>
+    `;
+    return;
+  }
+
+  elements.authorGrid.innerHTML = authors.map((author) => `
+    <article
+      class="author-card"
+      tabindex="0"
+      role="button"
+      aria-label="Abrir informações sobre ${escapeHTML(author.nome)}"
+      data-author-id="${escapeHTML(author.id)}"
+      data-initials="${escapeHTML(getInitials(author.nome))}"
+    >
+      <span class="author-period">${escapeHTML(author.periodo)}</span>
+      <h3>${escapeHTML(author.nome)}</h3>
+      <p class="author-country">${escapeHTML(author.pais)} · ${escapeHTML(author.movimento)}</p>
+      <p class="author-summary">${escapeHTML(author.resumo)}</p>
+      <div class="author-tags">
+        ${author.temas.slice(0, 4).map((theme) => `<span>${escapeHTML(theme)}</span>`).join("")}
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll("[data-author-id]").forEach((card) => {
+    const open = () => openAuthorModal(card.dataset.authorId);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+function renderTimeline() {
+  elements.timeline.innerHTML = LINHA_DO_TEMPO.map((item) => `
+    <article class="timeline-item reveal">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <div class="timeline-date">${escapeHTML(item.periodo)}</div>
+      <div class="timeline-content">
+        <h3>${escapeHTML(item.titulo)}</h3>
+        <p>${escapeHTML(item.descricao)}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderLibraryTabs() {
+  const categories = ["Todos", ...new Set(RECURSOS.map((resource) => resource.categoria))];
+
+  elements.libraryTabs.innerHTML = categories.map((category) => `
+    <button
+      class="library-tab ${category === state.resourceCategory ? "active" : ""}"
+      type="button"
+      role="tab"
+      aria-selected="${category === state.resourceCategory}"
+      data-resource-category="${escapeHTML(category)}"
+    >
+      ${escapeHTML(category)}
+    </button>
+  `).join("");
+
+  elements.libraryTabs.querySelectorAll("[data-resource-category]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.resourceCategory = button.dataset.resourceCategory;
+      renderLibraryTabs();
+      renderResources();
+    });
+  });
+}
+
+function resourceIcon(type) {
+  const normalizedType = normalizeText(type);
+  if (normalizedType.includes("pdf")) return "▤";
+  if (normalizedType.includes("google")) return "✎";
+  if (normalizedType.includes("video")) return "▶";
+  if (normalizedType.includes("podcast")) return "◉";
+  if (normalizedType.includes("apresentacao")) return "▣";
+  return "◇";
+}
+
+function getFilteredResources() {
+  const query = normalizeText(state.resourceSearch);
+
+  return RECURSOS.filter((resource) => {
+    const categoryMatches = state.resourceCategory === "Todos" || resource.categoria === state.resourceCategory;
+    const searchable = normalizeText([resource.titulo, resource.tipo, resource.categoria, resource.descricao].join(" "));
+    return categoryMatches && (!query || searchable.includes(query));
+  });
+}
+
+function renderResources() {
+  const resources = getFilteredResources();
+
+  if (!resources.length) {
+    elements.resourceGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>Nenhum material encontrado</h3>
+        <p>Altere a categoria ou o termo pesquisado.</p>
+      </div>
+    `;
+    return;
+  }
+
+  elements.resourceGrid.innerHTML = resources.map((resource) => {
+    const chapter = resource.capitulo === "todos" ? "Todos os capítulos" : chapterById(resource.capitulo)?.titulo || "Geral";
+
+    return `
+      <article class="resource-card">
+        <div class="resource-topline">
+          <span class="resource-icon" aria-hidden="true">${resourceIcon(resource.tipo)}</span>
+          <span class="resource-type">${escapeHTML(resource.tipo)}</span>
+        </div>
+        <h3>${escapeHTML(resource.titulo)}</h3>
+        <p>${escapeHTML(resource.descricao)}</p>
+        <div class="author-tags">
+          <span>${escapeHTML(resource.categoria)}</span>
+          <span>${escapeHTML(chapter)}</span>
+        </div>
+        <button class="button button-ghost" type="button" data-resource-id="${escapeHTML(resource.id)}">
+          Acessar material ↗
+        </button>
+      </article>
+    `;
+  }).join("");
+
+  elements.resourceGrid.querySelectorAll("[data-resource-id]").forEach((button) => {
+    button.addEventListener("click", () => openResource(button.dataset.resourceId));
+  });
+}
+
+function openResource(resourceId) {
+  const resource = RECURSOS.find((item) => item.id === resourceId);
+  if (!resource) return;
+
+  if (!resource.url || resource.url === "#") {
+    showToast("Este material está preparado para receber um link externo no arquivo dados.js.");
+    return;
+  }
+
+  window.open(resource.url, "_blank", "noopener,noreferrer");
+}
+
+function renderQuestion() {
+  const question = QUESTOES[state.questionIndex];
+  elements.questionNumber.textContent = String(state.questionIndex + 1).padStart(2, "0");
+  elements.questionText.textContent = question;
+}
+
+function changeQuestion(direction) {
+  state.questionIndex = (state.questionIndex + direction + QUESTOES.length) % QUESTOES.length;
+  renderQuestion();
+}
+
+function randomQuestion() {
+  if (QUESTOES.length < 2) return;
+  let nextIndex = state.questionIndex;
+  while (nextIndex === state.questionIndex) {
+    nextIndex = Math.floor(Math.random() * QUESTOES.length);
+  }
+  state.questionIndex = nextIndex;
+  renderQuestion();
+}
+
+function openChapterModal(chapterId) {
+  const chapter = chapterById(chapterId);
+  if (!chapter) return;
+
+  const authors = AUTORES.filter((author) => author.capitulos.includes(chapterId));
+
+  elements.modalContent.style.setProperty("--modal-accent", chapter.cor);
+  elements.modalContent.innerHTML = `
+    <header class="modal-hero">
+      <p class="section-kicker">CAPÍTULO ${escapeHTML(chapter.numero)}</p>
+      <h2 id="modalTitle">${escapeHTML(chapter.titulo)}</h2>
+      <p class="modal-subtitle">${escapeHTML(chapter.questao)}</p>
+      <div class="modal-tags">
+        ${chapter.temas.map((theme) => `<span>${escapeHTML(theme)}</span>`).join("")}
+      </div>
+    </header>
+
+    <div class="modal-grid">
+      <section class="modal-panel full">
+        <h3>Apresentação</h3>
+        <p>${escapeHTML(chapter.descricao)}</p>
+      </section>
+
+      <section class="modal-panel">
+        <h3>Autores relacionados</h3>
+        <ul class="modal-list-clean">
+          ${authors.map((author) => `<li><strong>${escapeHTML(author.nome)}</strong><br />${escapeHTML(author.obras.slice(0, 2).join(" · "))}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="modal-panel">
+        <h3>Diálogos filosóficos</h3>
+        <ul>
+          ${chapter.filosofos.map((philosopher) => `<li>${escapeHTML(philosopher)}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="modal-panel full">
+        <h3>Possibilidades de atividade</h3>
+        <ul>
+          ${chapter.atividades.map((activity) => `<li>${escapeHTML(activity)}</li>`).join("")}
+        </ul>
+      </section>
+    </div>
+  `;
+
+  openModal();
+}
+
+function openAuthorModal(authorId) {
+  const author = AUTORES.find((item) => item.id === authorId);
+  if (!author) return;
+
+  const relatedChapters = author.capitulos.map(chapterById).filter(Boolean);
+  const accent = relatedChapters[0]?.cor || "#7d95d9";
+
+  elements.modalContent.style.setProperty("--modal-accent", accent);
+  elements.modalContent.innerHTML = `
+    <header class="modal-hero">
+      <p class="section-kicker">${escapeHTML(author.periodo)} · ${escapeHTML(author.movimento)}</p>
+      <h2 id="modalTitle">${escapeHTML(author.nome)}</h2>
+      <p class="modal-subtitle">${escapeHTML(author.pais)}</p>
+      <div class="modal-tags">
+        ${author.temas.map((theme) => `<span>${escapeHTML(theme)}</span>`).join("")}
+      </div>
+    </header>
+
+    <div class="modal-grid">
+      <section class="modal-panel full">
+        <h3>Contribuição ao painel</h3>
+        <p>${escapeHTML(author.resumo)}</p>
+      </section>
+
+      <section class="modal-panel">
+        <h3>Obras selecionadas</h3>
+        <ul class="modal-list-clean">
+          ${author.obras.map((work) => `<li>${escapeHTML(work)}</li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="modal-panel">
+        <h3>Capítulos relacionados</h3>
+        <ul class="modal-list-clean">
+          ${relatedChapters.map((chapter) => `<li><strong>${escapeHTML(chapter.titulo)}</strong><br />${escapeHTML(chapter.questao)}</li>`).join("")}
+        </ul>
+      </section>
+    </div>
+  `;
+
+  openModal();
+}
+
+function openModal() {
+  state.lastFocusedElement = document.activeElement;
+  elements.modal.classList.add("open");
+  elements.modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  elements.modal.querySelector(".modal-close").focus();
+}
+
+function closeModal() {
+  elements.modal.classList.remove("open");
+  elements.modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (state.lastFocusedElement) state.lastFocusedElement.focus();
+}
+
+function trapFocus(event) {
+  if (!elements.modal.classList.contains("open") || event.key !== "Tab") return;
+
+  const focusable = elements.modalDialog.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  );
+
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+let toastTimer;
+function showToast(message) {
+  clearTimeout(toastTimer);
+  elements.toast.textContent = message;
+  elements.toast.classList.add("show");
+  toastTimer = setTimeout(() => elements.toast.classList.remove("show"), 3200);
+}
+
+function initRevealObserver() {
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach((element) => observer.observe(element));
+}
+
+function updateScrollUI() {
+  const scrollTop = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+
+  elements.progressBar.style.width = `${progress}%`;
+  elements.siteHeader.classList.toggle("scrolled", scrollTop > 30);
+  elements.backToTop.classList.toggle("visible", scrollTop > 700);
+}
+
+function updateActiveNavigation() {
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".main-nav a");
+  let current = "inicio";
+
+  sections.forEach((section) => {
+    const top = section.offsetTop - 140;
+    if (window.scrollY >= top) current = section.id;
+  });
+
+  links.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+  });
+}
+
+function closeMobileMenu() {
+  elements.mainNav.classList.remove("open");
+  elements.menuButton.classList.remove("is-open");
+  elements.menuButton.setAttribute("aria-expanded", "false");
+}
+
+function bindEvents() {
+  elements.menuButton.addEventListener("click", () => {
+    const open = elements.mainNav.classList.toggle("open");
+    elements.menuButton.classList.toggle("is-open", open);
+    elements.menuButton.setAttribute("aria-expanded", String(open));
+  });
+
+  elements.mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  elements.authorSearch.addEventListener("input", (event) => {
+    state.authorSearch = event.target.value;
+    renderAuthors();
+  });
+
+  elements.chapterFilter.addEventListener("change", (event) => {
+    state.chapter = event.target.value;
+    renderAuthors();
+  });
+
+  elements.periodFilter.addEventListener("change", (event) => {
+    state.period = event.target.value;
+    renderAuthors();
+  });
+
+  elements.clearFilters.addEventListener("click", () => {
+    state.chapter = "todos";
+    state.period = "todos";
+    state.authorSearch = "";
+    elements.authorSearch.value = "";
+    elements.chapterFilter.value = "todos";
+    elements.periodFilter.value = "todos";
+    renderAuthors();
+  });
+
+  elements.resourceSearch.addEventListener("input", (event) => {
+    state.resourceSearch = event.target.value;
+    renderResources();
+  });
+
+  elements.previousQuestion.addEventListener("click", () => changeQuestion(-1));
+  elements.nextQuestion.addEventListener("click", () => changeQuestion(1));
+  elements.randomQuestion.addEventListener("click", randomQuestion);
+
+  elements.backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  document.querySelectorAll("[data-close-modal]").forEach((element) => {
+    element.addEventListener("click", closeModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && elements.modal.classList.contains("open")) closeModal();
+    trapFocus(event);
+  });
+
+  window.addEventListener("scroll", () => {
+    updateScrollUI();
+    updateActiveNavigation();
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1040) closeMobileMenu();
+  });
+}
+
+function init() {
+  renderChapters();
+  populateAuthorFilters();
+  renderAuthors();
+  renderTimeline();
+  renderLibraryTabs();
+  renderResources();
+  renderQuestion();
+  bindEvents();
+  updateScrollUI();
+  updateActiveNavigation();
+  initRevealObserver();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}
+

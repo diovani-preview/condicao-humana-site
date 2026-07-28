@@ -1,0 +1,21 @@
+CONDIÇÃO HUMANA — INSTALAÇÃO CORRETA
+
+Mantenha estes arquivos juntos, na mesma pasta:
+
+condicao-humana-site/
+├── index.html
+├── styles.css
+├── dados.js
+└── script.js
+
+IMPORTANTE
+1. O nome deve ser exatamente "styles.css", com a letra s no final.
+2. Não use index.txt para abrir o site. Abra o arquivo index.html.
+3. Não coloque o CSS ou os arquivos JavaScript em outra pasta.
+4. No GitHub, preserve letras minúsculas e os mesmos nomes.
+5. Para testar, extraia o ZIP inteiro e abra index.html.
+
+LIGAÇÕES UTILIZADAS NO HTML
+<link rel="stylesheet" href="./styles.css" type="text/css" />
+<script src="./dados.js" defer></script>
+<script src="./script.js" defer></script>
